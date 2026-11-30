@@ -19,7 +19,7 @@ files = [
 	[root / "scribunto" / "patch" / "standard" / "function.lua", "Module:Wowapi/data/patch/standard/function"],
 	[root / "scribunto" / "patch" / "standard" / "event.lua",    "Module:Wowapi/data/patch/standard/event"],
 
-	[root / "scribunto" / "patch" / "camelot" / "function.lua",    "Module:Wowapi/data/patch/camelot/function"],
+	[root / "scribunto" / "patch" / "forever" / "function.lua",    "Module:Wowapi/data/patch/forever/function"],
 
 	[root / "scribunto" / "patch" / "tbc" / "function.lua", "Module:Wowapi/data/patch/tbc/function"],
 

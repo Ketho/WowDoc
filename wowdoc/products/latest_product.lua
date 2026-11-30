@@ -15,8 +15,8 @@ m.game_type = {
 		"wowxptr",
 		-- "wow_beta",
 	},
-	camelot = {
-		"wow_classic_beta",
+	forever = {
+		"wowf",
 	},
 	mists = {
 		"wow_classic",
@@ -61,7 +61,7 @@ end
 
 ---@class LatestProducts
 ---@field standard LatestProducts.tbl
----@field camelot LatestProducts.tbl
+---@field forever LatestProducts.tbl
 ---@field mists LatestProducts.tbl
 ---@field tbc LatestProducts.tbl
 ---@field vanilla LatestProducts.tbl
