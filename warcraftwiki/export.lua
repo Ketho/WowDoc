@@ -19,8 +19,8 @@ local function IsValidSystem(system)
 		return false, "empty"
 	elseif emptySystems.irrelevant[system.Name] then
 		return false, "irrelevant"
-	elseif ghostSystems[system.Namespace] then
-		return false, "ghost"
+	-- elseif ghostSystems[system.Namespace] then
+	-- 	return false, "ghost"
 	end
 	return true
 end

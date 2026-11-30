@@ -83,6 +83,8 @@ local filterMixinArgs = {
 	["pinFrameLevel"] = true,
 	["C_TooltipInfo or {}"] = true,
 	["sequence"] = true,
+	["baseMixin"] = true,
+	["inputBindingSet"] = true,
 }
 
 local filterTemplates = {
