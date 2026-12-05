@@ -133,10 +133,10 @@ setCoords(tex, math.cos(r), -math.sin(r), 0, math.sin(r), math.cos(r), 0)
 
 ## added in
 <font color="green">12.0.5</font>
-{{apiname.added|12.1.0}}
+{{apiname.added|12.2.0}}
 
 ==Patch changes==
-* {{Patch 12.1.0|note=Added <code>trigger</code> argument.}}
+* {{Patch 12.2.0|note=Added <code>trigger</code> argument.}}
 
 ## get deprecated API diff
 `git log -p --all --grep="12.1.0" -- "*Blizzard_Deprecated*"`

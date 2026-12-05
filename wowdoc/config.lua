@@ -2,14 +2,15 @@ local pathlib = require("path")
 local config = {}
 
 ---@type TactProduct
-config.TACT_PRODUCT = "wowt"
+config.TACT_PRODUCT = "wowxptr"
 local root = ".wow"
 config.path = {
 	warcraftwiki        = pathlib.join(".wiki"),
 	blizres             = pathlib.join(root, "blizres"),
 	wago                = pathlib.join(root, "wago"),
 	wiki                = pathlib.join(root, "wiki"),
-	wiki_exportlua      = pathlib.join(root, "wiki", "exportlua"),
+	wiki_exportapi      = pathlib.join(root, "wiki", "export_api"),
+	wiki_exportlua      = pathlib.join(root, "wiki", "export_lua"),
 	wiki_wowapi         = pathlib.join(root, "wiki", "wowapi"),
 	changes_apidoc      = pathlib.join(root, "changes", "apidoc"),
 	changes_diff        = pathlib.join(root, "changes", "diff"),

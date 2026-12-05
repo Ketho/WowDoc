@@ -101,6 +101,7 @@ local data = {
 	{ Name = "BigInteger", Type = {"number"} }, -- in RecruitingClubInfo.lastUpdatedTime (unix time) -- /dump C_ClubFinder.GetRecruitingClubInfoFromFinderGUID(C_ClubFinder.ReturnMatchingGuildList()[1].clubFinderGUID)
 	{ Name = "BigUInteger", Type = {"number"} },
 	{ Name = "CalendarEventID", Type = {"number"} }, -- (used to be a string according to previous docs?)
+	{ Name = "ChatType", Type = {"string"} }, -- transcluded as a table
 	{ Name = "ClickButton", Type = {"string"}, Description = {"AnyUp", "AnyDown", "LeftButtonUp", "LeftButtonDown", "RightButtonUp", "RightButtonDown", "MiddleButtonUp", "MiddleButtonDown", "Button4Up", "Button4Down", "Button5Up", "Button5Down"} },
 	{ Name = "ClubId", Type = {"number"} }, -- tested from discord message edits to be a number
 	{ Name = "ClubInvitationId", Type = {"string"} },
@@ -108,6 +109,7 @@ local data = {
 	{ Name = "ClubStreamId", Type = {"number"} }, -- tested from discord message edits to be a number
 	{ Name = "ConnectionIptype", Type = {"number"}, Description = {"1=IPv4", "2=IPv6"} },
 	{ Name = "ConnectionProtocol", Type = {"number"}, Description = {"1=TCP, 2=UDP"} },
+	{ Name = "DiscordID", Type = {"string"} },
 	{ Name = "DiscordMemberOpaqueID", Type = {"string"} },
 	{ Name = "DurationSecondsDouble", Type = {"number"} },
 	{ Name = "EncounterTimelineEventID", Type = {"number"} },
@@ -144,7 +146,6 @@ local data = {
 	{ Name = "RecruitAcceptanceID", Type = {"string"} },
 	{ Name = "ScriptTypeName", Type = {"string"} }, -- OnShow, OnEvent, etc
 	{ Name = "Seconds", Type = {"number"} },
-	{ Name = "SendChatMessageType", Type = {"string"} }, -- transcluded as a table
 	{ Name = "SingleColorValue", Type = {"number"} }, -- [0.0 - 1.0], used mainly for alpha
 	{ Name = "size", Type = {"number"} }, -- only used for Texture:GetNumMaskTextures
 	{ Name = "SoundHandle", Type = {"number"} },

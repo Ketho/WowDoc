@@ -18,7 +18,7 @@ local function get_cat_members(catname)
 	local fileName = string.format("%s.html", catname)
 	local path = m.pathlib.join(m.config.path.wiki_exportlua, fileName)
 	local form = string.format("catname=%s&addcat=Add", catname)
-	local res = m.download:DownloadFilePost(export_url, path, form, true)
+	m.download:DownloadFilePost(export_url, path, form, true)
 	local document = m.gumbo.parseFile(path)
 	local text = document:getElementById("ooui-php-2").childNodes[1].data
 	local names = m.strlib.strsplit(text, "\n")
@@ -32,7 +32,7 @@ local function get_pages(fileBase, names)
 	local path = m.pathlib.join(m.config.path.wiki_exportlua, fileName)
 	local form = string.format("pages=%s&curonly=1", names)
 	m.download:DownloadFilePost(export_url, path, form, 60)
-	local pages = m.xml:ReadXmlFile(path, true)
+	local pages = m.xml:ReadXmlFile(path)
 	return pages
 end
 

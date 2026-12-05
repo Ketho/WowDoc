@@ -38,6 +38,7 @@ end
 ---@param cacheTime? number|boolean If the file should be redownloaded after `INVALIDATION_TIME`
 function m:DownloadFilePost(url, path, requestBody, cacheTime)
 	if self:ShouldDownload(path, cacheTime) then
+		log.info(string.format('DownloadFilePost: %s to "%s"', url, path))
 		local body = request.HttpsPostRequest(url, requestBody)
 		if body then
 			system:WriteFile(path, body, true)

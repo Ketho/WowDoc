@@ -46,7 +46,14 @@
 			"problemMatcher": []
 		},
 		{
-			"label": "3. Python upload new pages",
+			"label": "3.1 Python upload new systems",
+			"type": "shell",
+			"command": "source .venv/bin/activate && pwb login && python 'Scribunto/API_info/system/categories/upload_system.py'",
+			"presentation": {"showReuseMessage": false, "clear": true},
+			"problemMatcher": []
+		},
+		{
+			"label": "3.2 Python upload new pages",
 			"type": "shell",
 			"command": "source .venv/bin/activate && pwb login && python 'Pywikibot/export/upload_new_pages.py'",
 			"presentation": {"showReuseMessage": false, "clear": true},
@@ -91,9 +98,9 @@
 			"problemMatcher": []
 		},
 		{
-			"label": "Python parse_html",
+			"label": "5 Python export wiki pages",
 			"type": "shell",
-			"command": "source .venv/bin/activate && python Pywikibot/export/parse_html.py",
+			"command": "source .venv/bin/activate && python Pywikibot/export/fandom_api.py",
 			"presentation": {"showReuseMessage": false, "clear": true},
 			"problemMatcher": []
 		},
@@ -101,6 +108,16 @@
 			"label": "Sync wowdoc",
 			"type": "shell",
 			"command": "rsync -av --delete wowdoc/ ~/vscode-wow-api/wowdoc/",
+			"presentation": {"showReuseMessage": false, "clear": true},
+			"problemMatcher": []
+		},
+		{
+			"label": "A. Export wiki, run Lua",
+			"dependsOn": [
+				"5 Python export wiki pages",
+				"Lua"
+			],
+			"dependsOrder": "sequence",
 			"presentation": {"showReuseMessage": false, "clear": true},
 			"problemMatcher": []
 		}

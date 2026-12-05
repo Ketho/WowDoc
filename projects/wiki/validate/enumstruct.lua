@@ -3,6 +3,7 @@ local m = {
 	table_sort = require("wowdoc.util.table_sort"),
 	wowdoc = require("wowdoc.loader"),
 	export = require("wowdoc.web.wiki.export"),
+	shared = require("projects.wiki.validate.shared"),
 }
 local p = {}
 
@@ -42,21 +43,6 @@ function p:main()
 	print("done")
 end
 
-local function ReplaceCommonTypes(s)
-	if s == "bool" then
-		return "boolean"
-	elseif s == "cstring" then
-		return "string"
-	else
-		return s
-	end
-end
-
-local function GetActualType(field)
-	local s = field.InnerType or field.Type
-	s = ReplaceCommonTypes(s)
-	return s
-end
 
 function p:GetDocTables(doc)
 	local t = {
@@ -73,7 +59,7 @@ function p:GetDocTables(doc)
 		elseif docTable.Type == "Structure" then
 			t[docTable.Type][docTable.Name] = {}
 			for _, field in pairs(docTable.Fields) do
-				local apitype = GetActualType(field)
+				local apitype = m.shared.GetActualType(field)
 				local fieldTable = {field.Name, apitype}
 				table.insert(t[docTable.Type][docTable.Name], fieldTable)
 			end

@@ -141,21 +141,20 @@ end
 -- lazy check if a documented enum is a bitfield
 function m.IsBitEnum(apiTbl)
 	local t = {}
+	if apiTbl.Name == "Damageclass" then
+		return true
+	end
+	-- blizzard has been pretty consistent here
+	if apiTbl.Name:find("Flags$") then
+		return true
+	end
 	for _, v in pairs(apiTbl.Fields) do
 		t[v.EnumValue] = true
 	end
-	if apiTbl.name == "Damageclass" then
+	-- meh cba
+	if t[1] and t[2] and not t[3] and t[4] then
 		return true
 	end
-	for i = 1, 3 do
-		if not t[2^i] then
-			return false
-		end
-	end
-	if t[3] or t[5] or t[7] then
-		return false
-	end
-	return true
 end
 
 return m

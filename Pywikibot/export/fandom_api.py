@@ -6,7 +6,7 @@ import time
 from pathlib import Path
 
 url = 'https://warcraft.wiki.gg/'
-EXPORT_PATH = Path(".wow", "wiki", "export")
+EXPORT_PATH = Path(".wow", "wiki", "export_api")
 
 headers = { # https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy
     'User-Agent': 'KethoBot/1.0 (https://warcraft.wiki.gg/wiki/User:KethoBot)'
@@ -14,13 +14,13 @@ headers = { # https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_
 
 categories = [
 	"API functions",
-	"Lua functions",
-	"Widget methods",
-	"ScriptObject methods",
-	"Widget script handlers",
-	"API events",
-	"Structures",
-	"Enums",
+	# "Lua functions",
+	# "Widget methods",
+	# "ScriptObject methods",
+	# "Widget script handlers",
+	# "API events",
+	# "Structures",
+	# "Enums",
 ]
 
 def category_members(catname):

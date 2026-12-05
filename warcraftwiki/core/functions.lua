@@ -11,12 +11,12 @@ function WarcraftWiki:GetFunctionPage(func)
 	if doc then
 		table.insert(r, doc)
 	end
-	local signature = string.format("{{apisig|%s}}", self:GetFunctionSignature(func))
+	local signature = string.format("{{apisig|%s}}", self:GetFunctionSignature(func, true))
 	table.insert(r, signature)
 	table.insert(t, table.concat(r, "\n"))
 
 	if IsValidTable(func.Arguments) then
-		table.insert(t, "==Arguments==\n"..self:GetParameters(func.Arguments, true))
+		table.insert(t, "==Arguments==\n"..self:GetParameters(func.Arguments))
 	end
 	if IsValidTable(func.Returns) then
 		table.insert(t, "==Returns==\n"..self:GetParameters(func.Returns))
@@ -24,11 +24,11 @@ function WarcraftWiki:GetFunctionPage(func)
 	return table.concat(t, "\n\n")
 end
 
-function WarcraftWiki:GetFunctionSignature(func)
+function WarcraftWiki:GetFunctionSignature(func, isWikiTemplate)
 	local t = {}
 	if IsValidTable(func.Returns) then
 		local returns = self:GetFunctionReturns(func)
-		table.insert(t, string.format("%s {{=}} ", returns))
+		table.insert(t, string.format(isWikiTemplate and "%s {{=}} " or "%s = ", returns))
 	end
 	if func.System.Type == "ScriptObject" then
 		local name = scriptobjects:shorten(func.System.Name)

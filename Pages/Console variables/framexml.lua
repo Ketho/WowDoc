@@ -22,7 +22,7 @@ end
 --- Looks through the FrameXML folder and returns
 --- the copy of the FrameXML with the highest build number
 --- it does not look at the semantic version (major,minor,patch) but only at the build number
----@param flavor "live"|"classic"|"classic_era"
+---@param flavor "standard"|"classic"|"classic_era"
 ---@return string path
 local function GetLatestLocalBuild(flavor)
 	local folder = pathlib.join("FrameXML", flavor)
@@ -46,7 +46,7 @@ end
 
 local function main(blizres)
 	-- local latestWagoBuild = wago:GetLatestBuild("wow")
-	local frameXML = GetLatestLocalBuild("live")
+	local frameXML = GetLatestLocalBuild("standard")
 	system:IterateFiles(frameXML, GetStrings)
 	local framexml_cvars = {}
 	for k in pairs(blizres[1].var) do

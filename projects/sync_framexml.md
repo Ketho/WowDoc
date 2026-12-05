@@ -9,6 +9,17 @@ git pull origin ptr
 git push ketho ptr:ptr
 ```
 
+switch to ptr2
+```sh
+cd "D:\Repo\wow\wow-framexml"
+git clone -b ptr2 --single-branch https://github.com/Gethe/wow-ui-source "wow-ui-source standard-ptr"
+cd "wow-ui-source standard-ptr"
+git remote add ketho https://github.com/Ketho/wow-ui-source-standard-ptr
+git fetch origin ptr2:refs/remotes/origin/ptr2
+git switch --track -c ptr2 origin/ptr2
+git push ptr2
+```
+
 ## init mists
 ```sh
 cd "D:\Repo\wow\wow-framexml"

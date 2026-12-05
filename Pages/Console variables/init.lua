@@ -67,7 +67,7 @@ function m:WriteCVarList(blizres_cvars, framexml_strings, binary_strings)
 	local fs = '|-\n| %s || %s || %s || %s\n| %s || %s || %s\n| %s\n'
 	for _, cvar in pairs(table_sort.ByKey(blizres_cvars, table_sort.Nocase)) do
 		local patch = not false_positives[cvar] and binary_strings[cvar]
-		local patch_arg
+		local patch_args
 		if patch then
 			local dsv = patch and GetDataSortValue(patch)
 			patch_args = string.format('data-sort-value="%s" | %s', dsv, patch)
