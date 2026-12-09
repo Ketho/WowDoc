@@ -33,6 +33,7 @@ files = [
 	[root / "scribunto" / "predicate" / "secretargument.lua",  "Module:Wowapi/data/predicate/secretargument"],
 	[root / "scribunto" / "predicate" / "secretaspect.lua",    "Module:Wowapi/data/predicate/secretaspect"],
 	[root / "scribunto" / "predicate" / "forbiddenaspect.lua", "Module:Wowapi/data/predicate/forbiddenaspect"],
+	[root / "scribunto" / "predicate" / "secrettag.lua",       "Module:Wowapi/data/predicate/secrettag"],
 ]
 
 def getFileText(p):

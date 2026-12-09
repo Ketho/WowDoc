@@ -15,8 +15,8 @@ headers = { # https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_
 categories = [
 	"API functions",
 	# "Lua functions",
-	# "Widget methods",
-	# "ScriptObject methods",
+	"Widget methods",
+	"ScriptObject methods",
 	# "Widget script handlers",
 	# "API events",
 	# "Structures",

@@ -2,11 +2,11 @@
 ## init standard ptr
 ```sh
 cd "D:\Repo\wow\wow-framexml"
-git clone -b ptr --single-branch https://github.com/Gethe/wow-ui-source "wow-ui-source standard-ptr"
+git clone -b ptr2 --single-branch https://github.com/Gethe/wow-ui-source "wow-ui-source standard-ptr"
 cd "wow-ui-source standard-ptr"
 git remote add ketho https://github.com/Ketho/wow-ui-source-standard-ptr
-git pull origin ptr
-git push ketho ptr:ptr
+git pull origin ptr2
+git push ketho ptr2:ptr2
 ```
 
 switch to ptr2
@@ -65,8 +65,8 @@ git push ketho forever:forever
 - windows
 ```sh
 cd "D:\Repo\wow\wow-framexml\wow-ui-source standard-ptr"
-git pull origin ptr
-git push ketho ptr
+git pull origin ptr2
+git push ketho ptr2
 
 cd "D:\Repo\wow\wow-framexml\wow-ui-source forever"
 git pull origin forever

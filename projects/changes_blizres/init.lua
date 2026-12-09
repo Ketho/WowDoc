@@ -10,9 +10,9 @@ local widget_module = require("projects.changes_blizres.Widget")
 -- local scriptobject_module = require("projects.changes_blizres.ScriptObject")
 local m = {}
 
--- `git diff --binary --full-index 12.0.0 12.0.1 > diff-12.0.0..12.0.1.patch`
-local BRANCH1 = "12.1.5"
-local BRANCH2 = "1.60.1"
+-- `git diff --binary --full-index 12.1.7 12.2.0 > diff-12.1.7..12.2.0.patch`
+local BRANCH1 = "12.1.7"
+local BRANCH2 = "12.2.0"
 local WIDGET= BRANCH2 -- for widgets
 local CVAR1, CVAR2 = BRANCH1, BRANCH2
 -- local DIFF = {"commit", "mainline"}

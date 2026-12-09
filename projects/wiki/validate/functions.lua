@@ -14,7 +14,6 @@ local m = {
 local p = {}
 
 local filterList = {
-	["Button:SetFormattedText"] = true, -- Button:SetFormattedText(text, ...)
 	-- framexml wrapper
 	["C_CVar.GetCVar"] = true,
 	["C_CVar.GetCVarBitfield"] = true,
@@ -38,7 +37,82 @@ local filterList = {
 	["table.removeunordered"] = true,
 	["table.removevalue"] = true,
 	["table.values"] = true,
+	-- varargs/strides
+	["DeclineName"] = true,
+	["GetCursorInfo"] = true,
+	["GetNetIpTypes"] = true,
+	["GetNetStats"] = true,
+	["GetProtocolTypes"] = true,
+	-- typos
+	["C_NeighborhoodInitiative.GetAvailableHouseXP"] = true, -- availabeXP
+	["C_TradeSkillUI.GetProfessionNameForSkillLineAbility"] = true, -- professionNmae
+	["GetMouseFoci"] = true, -- region (singular)
+	-- possible mistakes
+	["GetThreatStatusColor"] = true, -- "gameErrorIndex" doesnt make sense
+	["SetAutoDeclineGuildInvites"] = true, -- "decline" makes more sense instead of "allow"
+	-- shadowing
+	["GetSessionTime"] = true, -- time
+	["GetServerTime"] = true, -- time
+	["GetTickTime"] = true, -- time
+	["GetTime"] = true, -- time
+	["GetTimePreciseSec"] = true, -- time
+	-- text param instead of something more descriptive
+	["GetAreaText"] = true,
+	["GetMinimapZoneText"] = true,
+	["GetRealZoneText"] = true,
+	["GetSubZoneText"] = true,
+	["GetZoneText"] = true,
+	-- missing params
+	["Button:SetFormattedText"] = true, -- Button:SetFormattedText(text, ...)
+	["C_PetBattles.IsPlayerNPC"] = true, --  missing `petOwner` argument
+	["CanInspect"] = true, --  missing `showError` argument
+	["GetSpellCritChance"] = true, -- missing `school` argument
+	["GetFunctionCPUUsage"] = true, -- missing func, includeSubroutines arguments
+	-- should be `unit` argument
+	["UnitEffectiveLevel"] = true, -- UnitEffectiveLevel(name)
+	["UnitIsMercenary"] = true, -- UnitIsMercenary(name)
+	["UnitIsSameServer"] = true, -- UnitIsSameServer(unitName)
+	["UnitLevel"] = true, -- UnitLevel(name)
+	["InitiateTrade"] = true, -- InitiateTrade(guid)
+	["NotifyInspect"] = true, -- NotifyInspect(targetGUID)
+	-- result with another param
+	["GetRangedHaste"] = true, -- result, quiverHaste
 }
+-- has "0" or an empty string as Default
+-- * FollowUnit
+-- * StartAttack
+-- * AssistUnit
+-- * TargetUnit
+-- todo: verify GetSpecializationInfoForClassID gender argument
+-- todo: verify IsMouseButtonDown number/string type
+-- todo: verify sex in UnitSex, UnitSexBase
+-- todo: verify gender in GetSpecializationInfoForClassID, GetSpecializationInfoForSpecID, GetSpecializationNameForSpecID
+
+local function FilterResultParam(doc, wiki)
+	if not wiki then
+		local nowiki = m.strlib.color(doc, m.strlib.style.yellow)
+		print("- no wiki", nowiki)
+		return
+	end
+	if doc:find("result {{=}}") then
+		local _, pos_end1 = doc:find("result {{=}}")
+		local _, pos_end2 = wiki:find("{{=}}")
+		if pos_end1 then
+			local a = doc:sub(pos_end1 + 2)
+			local b = pos_end2 and wiki:sub(pos_end2 + 2)
+			return a ~= b
+		end
+	end
+	return true
+end
+
+-- something to filter stuff manually first
+local function AllowApiType(s)
+	if s:find(":") then -- widget/scriptobject
+		return false
+	end
+	return true
+end
 
 function p:main()
 	local doc = m.wowdoc:LoadDocumentation()
@@ -47,8 +121,8 @@ function p:main()
 
 	print("Mismatching functions:")
 	for _, name in pairs(m.table_sort.ByKey(docTables)) do
-		if not filterList[name] then
-			if docTables[name] ~= wikiTables[name] then
+		if not filterList[name] and AllowApiType(name) then
+			if docTables[name] ~= wikiTables[name] and FilterResultParam(docTables[name], wikiTables[name]) then
 				local a = m.strlib.color(wikiTables[name], m.strlib.style.red)
 				local b = m.strlib.color(docTables[name], m.strlib.style.green)
 				print("- "..name)

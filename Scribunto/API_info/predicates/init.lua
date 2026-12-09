@@ -188,6 +188,27 @@ local function WriteForbiddenAspects()
 	file:close()
 end
 
+local function WriteSecretTags()
+	local output = pathlib.join(cfg.path.scribunto_predicate, "secrettag.lua")
+	log.info(string.format("Writing %s", output))
+	local revEnum = GetReverseEnum(Enum.SecretTag)
+	local file = io.open(output, "w")
+	file:write("local data = {\n")
+	local line = '\t["%s"] = {%s},\n'
+	for _, v in pairs(APIDocumentation.functions) do
+		if v.SecretArgumentsRequiredTags then
+			local name = naming:GetProperName(v)
+			local r = {}
+			for _, v2 in pairs(v.SecretArgumentsRequiredTags) do
+				table.insert(r, string.format('"%s"', revEnum[v2]))
+			end
+			file:write(line:format(name, table.concat(r, ", ")))
+		end
+	end
+	file:write("}\n\n")
+	file:write("return data\n")
+	file:close()
+end
 
 local function main()
 	WritePredicates("functions", "function.lua")
@@ -195,6 +216,7 @@ local function main()
 	WriteSecretArguments()
 	WriteSecretAspects()
 	WriteForbiddenAspects()
+	WriteSecretTags()
 	log.success("Done")
 end
 
