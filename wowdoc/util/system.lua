@@ -43,7 +43,7 @@ end
 
 ---@param path string
 ---@param text string
----@param silent boolean
+---@param silent? boolean
 function m:WriteFile(path, text, silent)
 	if not silent then
 		log.info(string.format('Writing "%s"', path))

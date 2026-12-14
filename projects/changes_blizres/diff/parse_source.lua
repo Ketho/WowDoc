@@ -1,10 +1,13 @@
-local pathlib = require("path")
-local system = require("wowdoc.util.system")
+local m = {
+	pathlib = require("path"),
+	system = require("wowdoc.util.system"),
+	cfg = require("wowdoc.config"),
+}
 local p = {}
 
 -- not sure if its okay to abuse a lookup table instead of something more efficient
 function p:GetSourceMap(path)
-	local f = system:OpenFile(path)
+	local f = m.system:OpenFile(path)
 	local t = {}
 	local idx = 0
 	local field
@@ -24,8 +27,7 @@ function p:GetSourceMap(path)
 end
 
 local function test()
-	-- local path = pathlib.join("projects", "changes_blizres", "diff", "WidgetAPI_12.2.0.lua")
-	local path = pathlib.join("projects", "changes_blizres", "diff", "ScriptObjectAPI_12.2.0.lua")
+	local path = m.pathlib.join(m.cfg.path.blizres, "ScriptObjectAPI_12.2.0.lua")
 	local map = p:GetSourceMap(path)
 	for k, v in pairs(map) do
 		print(k, v)

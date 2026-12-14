@@ -1,41 +1,17 @@
--- similar codebase as https://wowpedia.fandom.com/wiki/Module:API_info/cvar
-local pathlib = require("path")
-local cfg = require("wowdoc.config")
-local tablelib = require("wowdoc.util.table")
-local dl = require("wowdoc.web.download")
-local m = {}
-
-local data = {}
-
-local ConsoleCategory = {
-	[0] = "Debug",
-	[1] = "Graphics",
-	[2] = "Console",
-	[3] = "Combat",
-	[4] = "Game",
-	[5] = "Default",
-	[6] = "Net",
-	[7] = "Sound",
-	[8] = "Gm",
-	[9] = "Reveal",
-	[10] = "None",
+-- similar codebase as https://warcraft.wiki.gg/wiki/Module:API_info/cvar
+local m = {
+	blizres_get = require("wowdoc.web.blizres.get"),
 }
+local p = {}
 
-local function GetData(flavor)
-	local tbl = dl:DownloadAndRun(
-		string.format("https://raw.githubusercontent.com/Ketho/BlizzardInterfaceResources/%s/Resources/CVars.lua", flavor),
-		string.format(pathlib.join(cfg.path.blizres, "CVars_%s.lua"), flavor)
-	)
-	return tbl[1]
-end
-
-local function GetCVarInfo(name)
-	local cvar = data[2].var[name] or data[1].var[name]
+local function GetCVarInfo(name, cvar_info)
+	-- look for ptr cvars, otherwise public cvars
+	local cvar = cvar_info[2].var[name] or cvar_info[1].var[name]
 	if cvar then
 		local t = {"apitooltip"}
 		table.insert(t, "type=cvar")
 		table.insert(t, "name="..name)
-		-- cannot use unpack()
+		-- avoid using unpack() due to possible holes
 		local default, category, account, character, secure, help = cvar[1], cvar[2], cvar[3], cvar[4], cvar[5], cvar[6]
 		if #default > 0 then
 			table.insert(t, "default="..default)
@@ -51,7 +27,7 @@ local function GetCVarInfo(name)
 		end
 		return string.format("{{%s}}", table.concat(t, "|"))
 	end
-	local command = data[2].command[name] or data[1].command[name]
+	local command = cvar_info[2].command[name] or cvar_info[1].command[name]
 	if command then
 		local t = {"apitooltip"}
 		table.insert(t, "type=command")
@@ -67,31 +43,10 @@ local function GetCVarInfo(name)
 	end
 end
 
--- check if it's not some minor CVar attribute change
-function m:SanitizeCVars(ApiTypes)
-	local added = tablelib.ToMap(ApiTypes.CVars.changes["+"])
-	local removed = tablelib.ToMap(ApiTypes.CVars.changes["-"])
-	for k in pairs(added) do
-		if removed[k] then
-			added[k] = nil
-			removed[k] = nil
-		end
-	end
-	-- cba safely removing while iterating
-	tablelib.Wipe(ApiTypes.CVars.changes["+"])
-	tablelib.Wipe(ApiTypes.CVars.changes["-"])
-	for k in pairs(added) do
-		table.insert(ApiTypes.CVars.changes["+"], k)
-	end
-	for k in pairs(removed) do
-		table.insert(ApiTypes.CVars.changes["-"], k)
-	end
+function p.main(cvar_name, patch)
+	local resource = m.blizres_get:GetResource("CVars", {branch = patch})
+	local template = GetCVarInfo(cvar_name, resource)
+	return template
 end
 
-function m.main(name, patch1, patch2)
-	data[1] = GetData(patch1)
-	data[2] = GetData(patch2)
-	return GetCVarInfo(name)
-end
-
-return m
+return p
