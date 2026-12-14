@@ -10,7 +10,7 @@ local enum     = require("wowdoc.web.blizres.enum")
 local m = {}
 
 local COMPAT_PATH = pathlib.join("wowdoc", "loader", "compat")
-local ADDONS_PATH = pathlib.join("wow-ui-source", "Interface", "AddOns")
+local ADDONS_PATH = pathlib.join(".repo", "wow-ui-source", "Interface", "AddOns")
 
 -- loads the blizzard addons from the git checkout
 function m:LoadDocumentation(options)
