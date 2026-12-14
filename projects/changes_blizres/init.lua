@@ -55,13 +55,14 @@ local meta = {
 	},
 	CVars = {
 		textfunc = function(name, symbol)
-			local template
+			local branch
 			if symbol == "+" then
-				template = m.cvar_info.main(name, BRANCH2) or name
+				branch = BRANCH2
 			elseif symbol == "-" then
-				template = m.cvar_info.main(name, BRANCH1) or name
+				branch = BRANCH1
 			end
-			return ": "..(template or name)
+			local template = m.cvar_info.main(name, branch) or name
+			return ": "..template
 		end,
 		class = "mw-customtoggle-cvars",
 		id = "mw-customcollapsible-cvars",
