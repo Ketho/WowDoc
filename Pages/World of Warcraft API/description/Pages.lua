@@ -2,7 +2,7 @@ local xml2lua = require "xml2lua"
 local handler = require "xmlhandler.tree"
 handler = handler:new()
 local strlib = require("wowdoc.util.string")
-local wowpedia_export = require("wowdoc.web.wiki/export")
+local wowpedia_export = require("wowdoc.web.wiki.export")
 local m = {}
 
 local function GetDescription(text)

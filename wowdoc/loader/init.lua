@@ -25,7 +25,7 @@ function m:LoadDocumentation(options)
 		return
 	else
 		if options.path then
-			color_path = strlib.color(options.path, strlib.style.green)
+			local color_path = strlib.color(options.path, strlib.style.green)
 			log.info(string.format("wowdoc: [path %s]", color_path))
 		else
 			local color_product = strlib.color(options.product, strlib.style.clear_green)

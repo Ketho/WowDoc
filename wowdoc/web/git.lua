@@ -5,7 +5,7 @@ local m = {}
 
 function m:checkout(url, branch)
 	local user, repo_name = url:match("https://github.com/([^/]+)/([^/]+)")
-	local repo_path = pathlib.join(".repo", repo)
+	local repo_path = pathlib.join(".repo", repo_name)
 	-- clone if it doesn't exist
 	if not system:FolderExists(repo_path) then
 		print(system:RunCommand(string.format("git clone %s", url)))
