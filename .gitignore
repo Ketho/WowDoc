@@ -3,9 +3,6 @@
 *.html
 *.diff
 
-# csv
-/Projects/CursePoints/*.csv
-
 # python
 /.venv/
 /apicache/
@@ -14,20 +11,22 @@
 *.ctrl
 *.pyc
 
-# hererocks
-/.lua/
-
 # pywikibot
 user-config.py
 user-password.py
 
-# framexml
-/FrameXML/
-/wow-ui-source/
-
-# output folder
+# hererocks
+/.lua/
+# wow-ui-source, BlizzardInterfaceResources
+/.repo/
+# framexml cache
+/.framexml/
+# script output cache
 /.wow/
+# wiki pages export
 /.wiki/
-
-# my random crap
+# random crap
 /.work/
+
+# csv
+/Projects/CursePoints/*.csv
