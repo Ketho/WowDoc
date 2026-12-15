@@ -1,6 +1,7 @@
 -- https://warcraft.wiki.gg/wiki/API_change_summaries
 local m = {
 	pathlib = require("path"),
+	tablelib = require("wowdoc.util.table"),
 	cfg = require("wowdoc.config"),
 	parse_diff = require("projects.changes_blizres.diff.parse_diff"),
 	cvar_info = require("projects.changes_blizres.CVar"),
@@ -71,39 +72,48 @@ local meta = {
 local meta_order = {"GlobalAPI", "FrameXML", "ScriptObjectAPI", "WidgetAPI", "Events", "CVars"}
 
 function p:main()
-	local changes = m.parse_diff:main(BRANCH1, BRANCH2)
+	local patch_changes, commit_changes = m.parse_diff:main(BRANCH1, BRANCH2)
 	local OUT_FILE = m.pathlib.join(m.cfg.path.changes_blizres, "consolidated_changes.txt")
 	print("writing", OUT_FILE)
 	local file = io.open(OUT_FILE, "w+")
 	file:write("==Consolidated changes==\n")
 	for _, section in pairs(meta_order) do
-		local wikitable = self:GetWikiTable(changes, section)
+		local wikitable = self:GetWikiTable(patch_changes, commit_changes, section)
 		file:write(wikitable)
 	end
 	file:close()
 end
 
-function p:GetWikiTable(changes, section)
-	local change_section = changes[section]
+local function AddApiItem(t, info, patch_section, commit_section, symbol)
+	for _, v in pairs(patch_section[symbol]) do
+		local item = info.textfunc(v, symbol)
+		-- do some extra work to mark new apis added in the latest build
+		if commit_section and commit_section[symbol] then
+			local commit_map = m.tablelib.ToMap(commit_section[symbol])
+			if commit_map[v] then
+				item = item:gsub("^: ", ": 🆕 ")
+			end
+		end
+		table.insert(t, item)
+	end
+end
+
+function p:GetWikiTable(patch_changes, commit_changes, section)
+	local patch_section = patch_changes[section]
+	local commit_section = commit_changes[section]
 	local info = meta[section]
 	local t = {}
 	table.insert(t, string.format('===%s===', info.label or section))
 	table.insert(t, '{| class="wikitable" style="min-width: 600px"')
 	table.insert(t, string.format('|- class="%s"', info.class))
-	table.insert(t, string.format('! style="width: 50%%" | <font color="lightgreen">Added</font> <small>(%d)</small>', #change_section["+"]))
-	table.insert(t, string.format('! style="width: 50%%" | <font color="pink">Removed</font> <small>(%d)</small>', #change_section["-"]))
+	table.insert(t, string.format('! style="width: 50%%" | <font color="lightgreen">Added</font> <small>(%d)</small>', #patch_section["+"]))
+	table.insert(t, string.format('! style="width: 50%%" | <font color="pink">Removed</font> <small>(%d)</small>', #patch_section["-"]))
 	table.insert(t, string.format('|- class="mw-collapsible" id="%s"', info.id))
 	table.insert(t, '| valign="top" | <div style="margin-left:-1.5em">')
-	for _, v in pairs(change_section["+"]) do
-		local item = info.textfunc(v, "+")
-		table.insert(t, item)
-	end
+	AddApiItem(t, info, patch_section, commit_section, "+")
 	table.insert(t, '</div>')
 	table.insert(t, '| valign="top" | <div style="margin-left:-1.5em">')
-	for _, v in pairs(change_section["-"]) do
-		local item = info.textfunc(v, "-")
-		table.insert(t, item)
-	end
+	AddApiItem(t, info, patch_section, commit_section, "-")
 	table.insert(t, '</div>\n|}\n\n')
 	return table.concat(t, "\n")
 end

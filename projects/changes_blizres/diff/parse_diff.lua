@@ -10,35 +10,51 @@ local m = {
 }
 local p = {}
 
---- for WidgetAPI and ScriptObjectAPI it has to reference the source files
+local BLIZRES_PATH = m.pathlib.join(".repo", "BlizzardInterfaceResources")
+
+function p:main(patch_a, patch_b)
+	local maps = self:GetSourceFiles(patch_a, patch_b)
+	local patch_changes = self:GetPatchDiff(maps, patch_a, patch_b)
+	local commit_changes = self:GetCommitDiff(maps, patch_b)
+	return patch_changes, commit_changes
+end
+
+--- @param maps table context source maps for widget/scriptobjects
 --- @param patch_a string tag of the previous patch
 --- @param patch_b string tag of the new patch
 --- @return table changes
-function p:main(patch_a, patch_b)
+function p:GetPatchDiff(maps, patch_a, patch_b)
 	local diff_path = self:GetDiffFile(patch_a, patch_b)
 	local changes = self:ParseDiff(diff_path)
-	local maps = self:GetSourceFiles(patch_a, patch_b)
 
 	self:DedupChanges(changes.CVars)
 	self:DedupChanges(changes.Events)
-	-- sort due to loadondemand
-	table.sort(changes.FrameXML["+"])
+	table.sort(changes.FrameXML["+"]) -- sort due to loadondemand order
 	table.sort(changes.FrameXML["-"])
 
+	self:ProcessChanges(maps, changes)
+	return changes
+end
+
+function p:GetCommitDiff(maps, patch)
+	local diff_path = self:GetTagCommitDiff(patch)
+	local changes = self:ParseDiff(diff_path)
+	self:ProcessChanges(maps, changes)
+	return changes
+end
+
+function p:ProcessChanges(maps, changes)
 	for section_name, section_tbl in pairs(changes) do
-		--print(section_name)
 		for change_type, change_tbl in pairs(section_tbl) do
 			local list = {}
 			-- bit hacky but replace `change_tbl` with the updated table
 			for _, change_info in pairs(change_tbl) do
 				local full_name = self:GetContext(maps, section_name, change_info)
 				table.insert(list, full_name)
-				--print(change_type, proper_change)
 			end
 			section_tbl[change_type] = list
 		end
 	end
-	return changes
 end
 
 local ResTypes = {
@@ -84,17 +100,25 @@ function p:GetSourceMap(resType, tag)
 	return map
 end
 
--- clones bare BlizzardInterfaceResources if it doesn't already exist
 -- need to get the diff file locally since the web based one sometimes compares the wrong tags
 -- e.g. https://github.com/Ketho/BlizzardInterfaceResources/compare/12.1.5..12.2.0.diff compares 12.1.0 and 12.2.0 instead
 function p:GetDiffFile(tag1, tag2)
-	local repo_path = m.pathlib.join(".repo", "BlizzardInterfaceResources")
-	if not m.system:FolderExists(repo_path) then
-		m.system:RunCommand(string.format("git clone --bare https://github.com/Ketho/BlizzardInterfaceResources %s", repo_path))
+	local repo = "Ketho/BlizzardInterfaceResources"
+	if not m.system:FolderExists(BLIZRES_PATH) then
+		m.system:RunCommand(string.format("git clone --bare https://github.com/%s %s", repo, BLIZRES_PATH))
 	end
+	m.system:RunCommand(string.format("git -C %s fetch", BLIZRES_PATH)) -- not sure if this properly updates a bare repo
 	local out_file = string.format("%s_%s.diff", tag1, tag2)
 	local out_path = m.pathlib.join(m.cfg.path.changes_diff, out_file)
-	m.system:RunCommand(string.format("git -C %s diff %s %s > %s", repo_path, tag1, tag2, out_path))
+	m.system:RunCommand(string.format("git -C %s diff %s %s > %s", BLIZRES_PATH, tag1, tag2, out_path))
+	return out_path
+end
+
+-- creates a diff for the commit the tag points to; assumes the repo already exists
+function p:GetTagCommitDiff(tag)
+	local out_file = string.format("%s-commit.diff", tag)
+	local out_path = m.pathlib.join(m.cfg.path.changes_diff, out_file)
+	m.system:RunCommand(string.format("git -C %s diff %s^! > %s", BLIZRES_PATH, tag, out_path))
 	return out_path
 end
 
