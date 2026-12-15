@@ -25,6 +25,7 @@ local function GetCVarInfo(name, cvar_info)
 		if #help > 0 then
 			table.insert(t, "desc="..help)
 		end
+		table.insert(t, "list=")
 		return string.format("{{%s}}", table.concat(t, "|"))
 	end
 	local command = cvar_info[2].command[name] or cvar_info[1].command[name]
@@ -39,6 +40,7 @@ local function GetCVarInfo(name, cvar_info)
 		if #help > 0 then
 			table.insert(t, "desc="..help)
 		end
+		table.insert(t, "list=")
 		return string.format("''{{%s}}''", table.concat(t, "|"))
 	end
 end

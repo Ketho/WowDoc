@@ -76,7 +76,6 @@ function p:main()
 	local OUT_FILE = m.pathlib.join(m.cfg.path.changes_blizres, "consolidated_changes.txt")
 	print("writing", OUT_FILE)
 	local file = io.open(OUT_FILE, "w+")
-	file:write("==Consolidated changes==\n")
 	for _, section in pairs(meta_order) do
 		local wikitable = self:GetWikiTable(patch_changes, commit_changes, section)
 		file:write(wikitable)
