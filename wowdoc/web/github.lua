@@ -33,33 +33,20 @@ function m:GitHubHttpsRequest(url)
 	return data
 end
 
-function m:GetGithubBranch(v)
-	local URL_BRANCH = "https://github.com/Gethe/wow-ui-source/archive/refs/heads/%s.zip"
-	-- version.txt is included since 11.0.7
-	local URL_BRANCH_VERSION = "https://raw.githubusercontent.com/Gethe/wow-ui-source/refs/heads/%s/version.txt"
-	local version = https.request(URL_BRANCH_VERSION:format(v))
-	return URL_BRANCH:format(v), version
+function m:GetCommitMessage(repo, tag)
+	local commits_url = string.format("https://api.github.com/repos/%s/commits/%s", repo, tag)
+	local data = self:GitHubHttpsRequest(commits_url)
+	return data.commit.message
 end
 
-function m:GetGithubTag(v)
-	local URL_TAG = "https://github.com/Gethe/wow-ui-source/archive/refs/tags/%s.zip"
-	local version = self:GetCommitVersion(v)
+function m:GetGithubTagLink(repo, tag)
+	local version = self:GetCommitMessage(tag)
 	if version then
-		return URL_TAG:format(v), version
+		local URL_TAG = "https://github.com/%s/archive/refs/tags/%s.zip"
+		return URL_TAG:format(repo, tag), version
 	else
-		log.failure(string.format("Error %s for %s", version, v))
+		log.failure(string.format("Error %s for %s", version, tag))
 	end
-end
-
-function m:GetCommitVersion(tag)
-	local tag_url = string.format("https://api.github.com/repos/Gethe/wow-ui-source/git/refs/tags/%s", tag)
-	local data1 = self:GitHubHttpsRequest(tag_url)
-
-	local commits_url = string.format("https://api.github.com/repos/Gethe/wow-ui-source/git/commits/%s", data1.object.sha)
-	local data2 = self:GitHubHttpsRequest(commits_url)
-
-	local version = data2.message
-	return version
 end
 
 return m

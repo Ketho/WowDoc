@@ -13,9 +13,10 @@ local p = {}
 
 ---@param name string tag name
 function p:DownloadZip(name)
+	local GETHE_REPO = "Gethe/wow-ui-source/"
 	local url, version
 	if name:find("%d+%.%d+%.%d+") then
-		url, version = m.github:GetGithubTag(name)
+		url, version = m.github:GetGithubTagLink(GETHE_REPO, name)
 	else
 		error("No valid tag found")
 	end

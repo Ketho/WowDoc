@@ -8,12 +8,12 @@ local m = {
 	products = require("wowdoc.products.branches"),
 }
 local p = {}
-
-local URL = "https://raw.githubusercontent.com/Ketho/BlizzardInterfaceResources/refs/tags/%s/Resources/GlobalAPI.lua"
+local GETHE_REPO = "Gethe/wow-ui-source/"
+local BLIZRES_URL = "https://raw.githubusercontent.com/Ketho/BlizzardInterfaceResources/refs/tags/%s/Resources/GlobalAPI.lua"
 local BASE_PATH = "Scribunto/API_info/patch/api"
 
-local function GetCommit(tag)
-	local version = m.github:GetCommitVersion(tag)
+local function GetCommit(repo, tag)
+	local version = m.github:GetCommitMessage(repo, tag)
 	if version then
 		return version
 	else
@@ -57,10 +57,10 @@ function p:main()
 	local _, tag = m.wago:GetLatestBuild(m.cfg.TACT_PRODUCT)
 	local gametype = m.products.tact_gametype[m.cfg.TACT_PRODUCT]
 	local FULL_PATH = m.pathlib.join(BASE_PATH, gametype, tag..".lua")
-	local github_version = GetCommit(tag)
+	local github_version = GetCommit(GETHE_REPO, tag)
 	local file_version = GetFileVersion(FULL_PATH)
 	if ShouldUpdateFile(FULL_PATH, github_version, file_version) then
-		m.dl:DownloadFile(URL:format(tag), FULL_PATH, 1) -- always redownload
+		m.dl:DownloadFile(BLIZRES_URL:format(tag), FULL_PATH, 1) -- always redownload
 		AppendVersion(FULL_PATH, github_version)
 	end
 end
