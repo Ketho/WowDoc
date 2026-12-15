@@ -91,7 +91,7 @@ local function AddApiItem(t, info, patch_section, commit_section, symbol)
 		if commit_section and commit_section[symbol] then
 			local commit_map = m.tablelib.ToMap(commit_section[symbol])
 			if commit_map[v] then
-				item = item:gsub("^: ", ": 🆕 ")
+				item = item:gsub("^: (.+)", ': <span style="text-decoration:underline dotted">%1</span>')
 			end
 		end
 		table.insert(t, item)
