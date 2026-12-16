@@ -87,9 +87,9 @@ function p:main()
 	file:close()
 end
 
-local color_css = {
-	["+"] = "lightgreen",
-	["-"] = "pink",
+local change_emoji = {
+	["+"] = "➕",
+	["-"] = "➖",
 }
 
 local function AddApiItem(t, info, patch_section, commit_section, symbol)
@@ -99,9 +99,8 @@ local function AddApiItem(t, info, patch_section, commit_section, symbol)
 		if commit_section and commit_section[symbol] then
 			local commit_map = m.tablelib.ToMap(commit_section[symbol])
 			if commit_map[v] then
-				local color = color_css[symbol]
-				local subst = string.format(': {{apiname.underline|color=%s|%%1}}', color)
-				item = item:gsub("^: (.+)", subst)
+				local subst = string.format(": %s ", change_emoji[symbol])
+				item = item:gsub("^: ", subst)
 			end
 		end
 		table.insert(t, item)
