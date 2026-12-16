@@ -7,7 +7,7 @@ local cfg = require("wowdoc.config")
 OUT_GLOBALSTRINGS = "/mnt/d/Repo/wow-api/BlizzardInterfaceResources/Resources/GlobalStrings/%s.lua"
 OUT_ATLAS = "/mnt/d/Repo/wow-api/BlizzardInterfaceResources/Resources/AtlasInfo.lua"
 OUT_RESOURCES = "/mnt/d/Repo/wow-api/BlizzardInterfaceResources/Resources"
-IN_FRAMEXML = "./wow-ui-source/"
+IN_FRAMEXML = ".repo/wow-ui-source/"
 
 local globalstrings = require("projects.UpdateResources.GlobalStrings")
 local atlasinfo = require("projects.UpdateResources.AtlasInfo")

@@ -12,10 +12,10 @@ local p = {}
 
 local BLIZRES_PATH = m.pathlib.join(".repo", "BlizzardInterfaceResources")
 
-function p:main(patch_a, patch_b)
+function p:main(patch_a, patch_b, isFirstBuild)
 	local maps = self:GetSourceFiles(patch_a, patch_b)
 	local patch_changes = self:GetPatchDiff(maps, patch_a, patch_b)
-	local commit_changes = self:GetCommitDiff(maps, patch_b)
+	local commit_changes = not isFirstBuild and self:GetCommitDiff(maps, patch_b)
 	return patch_changes, commit_changes
 end
 
@@ -106,6 +106,8 @@ function p:GetDiffFile(tag1, tag2)
 	local repo = "Ketho/BlizzardInterfaceResources"
 	if not m.system:FolderExists(BLIZRES_PATH) then
 		m.system:RunCommand(string.format("git clone --bare https://github.com/%s %s", repo, BLIZRES_PATH))
+		-- apparently need to set the maping for plain fetch update for a bare repo's local branches
+		m.system:RunCommand(string.format("git -C %s config remote.origin.fetch '+refs/heads/*:refs/heads/*'", BLIZRES_PATH))
 	end
 	m.system:RunCommand(string.format("git -C %s fetch", BLIZRES_PATH)) -- not sure if this properly updates a bare repo
 	local out_file = string.format("%s_%s.diff", tag1, tag2)
@@ -148,7 +150,7 @@ function p:ParseDiff(path)
 		elseif in_hunk then
 			local symbol = line:sub(1, 1)
 				if symbol == "+" then
-				local change = self:ParseLine(section, line, symbol, l1)
+				local change = self:ParseLine(section, line, symbol, l2)
 				table.insert(t[section][symbol], change)
 				l2 = l2 + 1
 			elseif symbol == "-" then
@@ -205,7 +207,8 @@ function p:DedupChanges(tbl)
 end
 
 local function test()
-	p:main("12.1.7", "12.2.0")
+	local patch, commit = p:main("12.1.7", "12.2.0")
+	print(patch, commit)
 end
 
 if arg[0] == debug.getinfo(1, "S").source:sub(2) then

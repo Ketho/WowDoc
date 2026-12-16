@@ -10,6 +10,8 @@ local p = {}
 
 local BRANCH1 = "12.1.7"
 local BRANCH2 = "12.2.0"
+-- manual flag for checking new apis in a subsequent build
+local IsFirstBuild = false
 
 local meta = {
 	GlobalAPI = {
@@ -72,16 +74,23 @@ local meta = {
 local meta_order = {"GlobalAPI", "FrameXML", "ScriptObjectAPI", "WidgetAPI", "Events", "CVars"}
 
 function p:main()
-	local patch_changes, commit_changes = m.parse_diff:main(BRANCH1, BRANCH2)
+	local patch_changes, commit_changes = m.parse_diff:main(BRANCH1, BRANCH2, IsFirstBuild)
 	local OUT_FILE = m.pathlib.join(m.cfg.path.changes_blizres, "consolidated_changes.txt")
 	print("writing", OUT_FILE)
 	local file = io.open(OUT_FILE, "w+")
 	for _, section in pairs(meta_order) do
-		local wikitable = self:GetWikiTable(patch_changes, commit_changes, section)
-		file:write(wikitable)
+		if patch_changes[section] then
+			local wikitable = self:GetWikiTable(patch_changes, commit_changes, section)
+			file:write(wikitable)
+		end
 	end
 	file:close()
 end
+
+local color_css = {
+	["+"] = "lightgreen",
+	["-"] = "pink",
+}
 
 local function AddApiItem(t, info, patch_section, commit_section, symbol)
 	for _, v in pairs(patch_section[symbol]) do
@@ -90,7 +99,9 @@ local function AddApiItem(t, info, patch_section, commit_section, symbol)
 		if commit_section and commit_section[symbol] then
 			local commit_map = m.tablelib.ToMap(commit_section[symbol])
 			if commit_map[v] then
-				item = item:gsub("^: (.+)", ': <span style="text-decoration:underline dotted">%1</span>')
+				local color = color_css[symbol]
+				local subst = string.format(': {{apiname.underline|color=%s|%%1}}', color)
+				item = item:gsub("^: (.+)", subst)
 			end
 		end
 		table.insert(t, item)
@@ -99,7 +110,7 @@ end
 
 function p:GetWikiTable(patch_changes, commit_changes, section)
 	local patch_section = patch_changes[section]
-	local commit_section = commit_changes[section]
+	local commit_section = commit_changes and commit_changes[section]
 	local info = meta[section]
 	local t = {}
 	table.insert(t, string.format('===%s===', info.label or section))
