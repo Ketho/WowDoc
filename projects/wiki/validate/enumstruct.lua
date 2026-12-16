@@ -11,6 +11,7 @@ local filter = {
 	Enumeration = {
 		BagIndex = true, -- classic shenanigans
 		ForbiddenAspect = true, -- section transcludes
+		SecretTag = true, -- section transcludes
 	},
 	Structure = {},
 }

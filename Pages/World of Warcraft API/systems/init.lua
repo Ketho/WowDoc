@@ -51,7 +51,7 @@ function m:PrintSystemFuncs(system, map)
 			if name:find("C_MacOptions%.") then
 				tag = GetApiTag("mac")
 			else
-				tag = GetApiTag("inaccessible")
+				tag = GetApiTag("nonpublic")
 			end
 			table.insert(t, tag)
 		end

@@ -4,9 +4,10 @@ local system = require("wowdoc.util.system")
 local naming_version = require("wowdoc.namingway.version")
 local products_version = require("wowdoc.products.version")
 local products_branches = require("wowdoc.products.branches")
+local cfg = require("wowdoc.config")
 local m = {}
 
-local PATH_FRAMEXML = "FrameXML"
+local PATH_FRAMEXML = cfg.path.framexml
 system:mkdir(PATH_FRAMEXML)
 for _, v in pairs(products_branches.tracked_gametype) do
 	system:mkdir(PATH_FRAMEXML, v)

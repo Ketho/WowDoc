@@ -103,7 +103,7 @@ local ToMap = {
 	ScriptObjectAPI = function(tbl)
 		local t = {}
 		for scriptobject, v in pairs(tbl) do
-			short_name = naming:shorten(scriptobject)
+			local short_name = naming:shorten(scriptobject)
 			for _, method in pairs(v) do
 				local name = string.format("%s:%s", short_name, method)
 				t[name] = true

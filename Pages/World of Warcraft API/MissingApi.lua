@@ -62,7 +62,7 @@ end
 local ignoredTags = {
 	deprecated = true,
 	framexml = true,
-	inaccessible = true,
+	nonpublic = true,
 	mac = true,
 }
 

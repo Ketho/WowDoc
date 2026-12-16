@@ -109,7 +109,7 @@ end
 -- something to filter stuff manually first
 local function AllowApiType(s)
 	if s:find(":") then -- widget/scriptobject
-		return true
+		return false
 	end
 	return true
 end
