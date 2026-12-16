@@ -17,11 +17,11 @@ m.game_type = {
 	},
 	forever = {
 		"wowf",
+		"wow_classic_beta",
 	},
 	mists = {
 		"wow_classic",
 		-- "wow_classic_ptr",
-		-- "wow_classic_beta",
 	},
 	tbc = {
 		"wow_anniversary",

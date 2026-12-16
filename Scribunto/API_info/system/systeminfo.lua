@@ -8,7 +8,7 @@ local log = require("wowdoc.util.log")
 local cfg = require("wowdoc.config")
 local m = {}
 
-local DocGenerated = pathlib.join("wow-ui-source", "Interface", "AddOns", "Blizzard_APIDocumentationGenerated")
+local DocGenerated = pathlib.join(cfg.path.repo_gethe, "Interface", "AddOns", "Blizzard_APIDocumentationGenerated")
 local docTables = {}
 local currentFile
 

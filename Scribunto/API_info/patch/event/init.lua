@@ -13,12 +13,12 @@ enum:LoadEnumTable({branch = BRANCH})
 local flavors = {
 	standard = {
 		id = "standard",
-		input = "FrameXML/standard",
+		input = pathlib.join(cfg.path.framexml, "standard"),
 		out = pathlib.join(cfg.path.scribunto_patch, "standard", "event.lua"),
 	},
 	mists = {
 		id = "mists",
-		input = "FrameXML/mists",
+		input = pathlib.join(cfg.path.framexml, "mists"),
 		out = pathlib.join(cfg.path.scribunto_patch, "mists", "event.lua"),
 	},
 }

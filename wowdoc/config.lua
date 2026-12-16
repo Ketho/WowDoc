@@ -7,6 +7,7 @@ local root = ".wow"
 config.path = {
 	warcraftwiki        = pathlib.join(".wiki"),
 	repo                = pathlib.join(".repo"),
+	repo_gethe          = pathlib.join(".repo", "wow-ui-source"),
 	framexml            = pathlib.join(".framexml"),
 	blizres             = pathlib.join(root, "blizres"),
 	wago                = pathlib.join(root, "wago"),

@@ -8,7 +8,7 @@ local m = {
 	products = require("wowdoc.products.branches"),
 }
 local p = {}
-local GETHE_REPO = "Gethe/wow-ui-source/"
+local GETHE_REPO = "Gethe/wow-ui-source"
 local BLIZRES_URL = "https://raw.githubusercontent.com/Ketho/BlizzardInterfaceResources/refs/tags/%s/Resources/GlobalAPI.lua"
 local BASE_PATH = "Scribunto/API_info/patch/api"
 
