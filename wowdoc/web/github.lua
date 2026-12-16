@@ -26,7 +26,7 @@ function m:GitHubHttpsRequest(url)
 		sink = ltn12.sink.table(body)
 	}
 	if code ~= 200 then
-		error("HTTP "..code)
+		error(string.format("HTTP %s, url: %s", code, url))
 	end
 	local res = table.concat(body)
 	local data = cjson.decode(res)
@@ -40,7 +40,7 @@ function m:GetCommitMessage(repo, tag)
 end
 
 function m:GetGithubTagLink(repo, tag)
-	local version = self:GetCommitMessage(tag)
+	local version = self:GetCommitMessage(repo, tag)
 	if version then
 		local URL_TAG = "https://github.com/%s/archive/refs/tags/%s.zip"
 		return URL_TAG:format(repo, tag), version

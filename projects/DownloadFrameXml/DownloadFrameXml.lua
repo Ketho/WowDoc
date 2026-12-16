@@ -13,7 +13,7 @@ local p = {}
 
 ---@param name string tag name
 function p:DownloadZip(name)
-	local GETHE_REPO = "Gethe/wow-ui-source/"
+	local GETHE_REPO = "Gethe/wow-ui-source"
 	local url, version
 	if name:find("%d+%.%d+%.%d+") then
 		url, version = m.github:GetGithubTagLink(GETHE_REPO, name)
@@ -24,7 +24,7 @@ function p:DownloadZip(name)
 	local fileBaseName = string.format("%s (%s)", patch, build)
 	local fileExtName = fileBaseName..".zip"
 
-	local zipFolder = m.pathlib.join("FrameXML", "zips")
+	local zipFolder = m.pathlib.join(m.cfg.path.framexml, "zips")
 	local zipFile = m.pathlib.join(zipFolder, fileExtName)
 	m.dl:DownloadFile(url, zipFile)
 	return fileBaseName, zipFile
@@ -49,7 +49,7 @@ function p:GetPatchBuild(name, msg)
 end
 
 function p:UnpackZip(branch, fileBaseName, zipFile)
-	local gameTypeFolder = m.pathlib.join("FrameXML", branch)
+	local gameTypeFolder = m.pathlib.join(m.cfg.path.framexml, branch)
 	local unpackFolder = m.pathlib.join(gameTypeFolder, fileBaseName)
 	if not m.pathlib.exists(unpackFolder) then
 		local command = string.format('unzip "%s" -d "%s"', zipFile, unpackFolder)
@@ -63,15 +63,15 @@ local function DownLoadUnpack(tag, branch)
 end
 
 function p:main(_tag)
-	m.pathlib.mkdir(m.pathlib.join("FrameXML", "zips"))
+	m.pathlib.mkdir(m.pathlib.join(m.cfg.path.framexml, "zips"))
 	for _, v in pairs(m.products.tracked_gametype) do
-		m.pathlib.mkdir(m.pathlib.join("FrameXML", v))
+		m.pathlib.mkdir(m.pathlib.join(m.cfg.path.framexml, v))
 	end
 	if _tag then
 		DownLoadUnpack(_tag, m.products.tact_gametype[m.cfg.TACT_PRODUCT])
 	else
 		for _, branch in pairs(m.products.tracked_gametype) do
-			m.pathlib.mkdir(m.pathlib.join("FrameXML", branch))
+			m.pathlib.mkdir(m.pathlib.join(m.cfg.path.framexml, branch))
 			for _, tag in pairs(m.tags[branch]) do
 				DownLoadUnpack(tag, branch)
 			end
