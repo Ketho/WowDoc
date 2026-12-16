@@ -73,7 +73,7 @@ local data = {
 	{ Name = "SimpleRegion", W_Replace = "Region", W_Link = "UIOBJECT_Region" },
 	{ Name = "SimpleTexture", W_Replace = "Texture", W_Link = "UIOBJECT_Texture" },
 	{ Name = "SimpleVectorGraphics", W_Replace = "VectorGraphics", W_Link = "UIOBJECT_VectorGraphics" },
-	{ Name = "SimpleWindow", Type = {"nil"} },
+	{ Name = "SimpleWindow", Type = {"unk"} },
 	{ Name = "Tooltip", W_Link = "UIOBJECT_GameTooltip" },
 	-- scriptobjects
 	{ Name = "AbbreviateConfig", W_Link = "ScriptObject_AbbreviateConfig" },

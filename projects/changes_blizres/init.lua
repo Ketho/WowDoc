@@ -24,11 +24,13 @@ local meta = {
 	},
 	FrameXML = {
 		textfunc = function(name, symbol)
+			local build
 			if symbol == "+" then
-				return string.format(": {{tlygo|%s}}", name)
+				build = BRANCH2
 			elseif symbol == "-" then
-				return string.format(": {{tlygo|build=%s|%s}}", BRANCH1, name)
+				build = BRANCH1
 			end
+			return string.format(": {{tlygo|build=%s|%s}}", build, name)
 		end,
 		class = "mw-customtoggle-framexml",
 		id = "mw-customcollapsible-framexml",
