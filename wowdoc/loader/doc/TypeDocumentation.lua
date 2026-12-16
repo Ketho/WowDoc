@@ -142,6 +142,7 @@ local data = {
 	{ Name = "MouseButton", Type = {"string"}, Description = {"LeftButton", "RightButton", "MiddleButton", "Button4", "Button5"} },
 	{ Name = "normalizedValue", Type = {"number"} }, -- [0.0 - 1.0]
 	{ Name = "NotificationDbId", Type = {"string"} },
+	{ Name = "PlayerGUID", Type = {"string"} },
 	{ Name = "QuestObjectiveType", Type = {"number"} },
 	{ Name = "RecruitAcceptanceID", Type = {"string"} },
 	{ Name = "ScriptTypeName", Type = {"string"} }, -- OnShow, OnEvent, etc
@@ -163,6 +164,7 @@ local data = {
 	{ Name = "uiUnit", Type = {"number"} }, -- user interface units
 	{ Name = "UnitCastBarID", Type = {"number"} },
 	{ Name = "UnitToken", Type = {"string"}, W_Link = "UnitToken" },
+	{ Name = "UnitTokenType", Type = {"string"}, W_Link = "UnitToken" },
 	{ Name = "UnitTokenNamePlate", Type = {"string"}, W_Link = "UnitToken" },
 	{ Name = "UnitTokenPvPRestrictedForAddOns", Type = {"string"}, W_Link = "UnitToken" },
 	{ Name = "UnitTokenRestrictedForAddOns", Type = {"string"}, W_Link = "UnitToken" },
@@ -222,7 +224,7 @@ local data = {
 	{ Name = "Enum.RafLinkType", W_Link = "Enum.RafLinkType", NoTransclude = true },
 	{ Name = "Enum.CovenantType", W_Link = "Enum.CovenantType", NoTransclude = true }, -- seems to be just covenantID in docs
 	{ Name = "Enum.TransmogCollectionType", W_Link = "Enum.TransmogCollectionType" }, -- it depends
-	{ Name = "Enum.UnitTokenType", W_Link = "Enum.UnitTokenType", NoTransclude = true },
+	-- { Name = "Enum.UnitTokenType", W_Link = "Enum.UnitTokenType", NoTransclude = true },
 
 	-- lists
 	{ Name = "uiRect", Type = {"list"}, Description = {"left", "bottom", "width", "height"} },
