@@ -8,8 +8,8 @@ local m = {
 }
 local p = {}
 
-local BRANCH1 = "12.1.7"
-local BRANCH2 = "12.2.0"
+local BRANCH1 = "1.60.1"
+local BRANCH2 = "1.60.2"
 -- manual flag for checking new apis in a subsequent build
 local IsFirstBuild = false
 
@@ -89,11 +89,6 @@ function p:main()
 	file:close()
 end
 
-local change_emoji = {
-	["+"] = "➕",
-	["-"] = "➖",
-}
-
 local function AddApiItem(t, info, patch_section, commit_section, symbol)
 	for _, v in pairs(patch_section[symbol]) do
 		local item = info.textfunc(v, symbol)
@@ -101,8 +96,9 @@ local function AddApiItem(t, info, patch_section, commit_section, symbol)
 		if commit_section and commit_section[symbol] then
 			local commit_map = m.tablelib.ToMap(commit_section[symbol])
 			if commit_map[v] then
-				local subst = string.format(": %s ", change_emoji[symbol])
-				item = item:gsub("^: ", subst)
+				local verb = symbol == "+" and "added" or "removed"
+				local template = string.format("{{api.sparkles|%s}}", verb)
+				item = item.." "..template
 			end
 		end
 		table.insert(t, item)
